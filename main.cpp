@@ -12,6 +12,12 @@ void mostrarMenu(const SistemaRH &sistema) {
     std::cout << AMARELO << "2. " << RESET << "Listar Colaboradores;\n"; 
     std::cout << AMARELO << "3. " << RESET << "Marcar/Desmarcar " << AMARELO << "Ferias " << RESET << "ou " << AMARELO << "Faltas" << RESET << ";\n"; 
     std::cout << AMARELO << "4. " << RESET << "Ver Calendario Mensal;\n"; 
+    std::cout << AMARELO << "5. " << RESET << "Procurar colaborador por nome ou ID;\n"; 
+    std::cout << AMARELO << "6. " << RESET << "Gerir formacoes/cursos de um colaborador;\n"; 
+    std::cout << AMARELO << "7. " << RESET << "Gerir notas/observacoes de um colaborador;\n"; 
+    std::cout << AMARELO << "8. " << RESET << "Relatorios Mensais;\n"; 
+    std::cout << AMARELO << "9. " << RESET << "Estatiscticas por departamento;\n"; 
+    std::cout << AMARELO << "10. " << RESET << "Dashboard resumido;\n";
     std::cout << VERMELHO << "0. " << RESET << "Sair e guardar dados\n";
     std::cout << AMARELO << "--------------------------------------------\n" << RESET;
     std::cout << "Introduza uma opcao: ";
@@ -50,16 +56,12 @@ int main() {
         int dia, mes, ano, acao;
 
         switch (opcao) {
-            case 1:{ //Add colaborador
-                    std::cout << "Nome do colaborador: ";
-                    std::cin.ignore();
-                    std::getline(std::cin, nome);
-                    adicionarColaborador(sistema, nome);
-                    }
+            //Add colaborador
+            case 1: adicionarColaborador(sistema); 
                 break;
 
-            case 2: //listar colaboradores
-                    listarColaboradores_view(sistema);
+            //listar colaboradores
+            case 2: listarColaboradores_view(sistema);
                 break;
                 
             case 3:{ // Marcar/Desmarcar
@@ -112,12 +114,39 @@ int main() {
                     }
                 break;
 
-            case 0:
-                    guardarDados(sistema);
-                    std::cout << AMARELO << "Saiu do programa\n\n" << RESET;
+            case 5: //Buscar colaborador por ID ou nome
+                std::cout << AMARELO << "\n--- Procurar Colaborador ---\n\n" << RESET;
+
+                int opcao;
+                std::cout << "Pretende procurar por nome (1), ou por ID (2) ? ";
+                std::cin >> opcao;
+
+                if(opcao == 1)procurarColaboradorNome(sistema);
+                else procurarColaboradorID(sistema);
+    
                 break;
-            default:
-                    std::cout << "Opção invalida.\n";
+            
+            case 6: //Gerir formações/cursos de um colaborador
+                break;
+
+            case 7: //Gerir notas/observações de um colaborador
+                break;
+            
+            //Relatórios mensais
+            case 8: relatorioMensal(sistema, mes, ano);
+                break;
+                
+            case 9: //Estatísticas por departamento
+                break;
+
+            case 10: //Dashboard resumido
+                break;
+
+            //Sair
+            case 0: guardarDados(sistema);
+                break;
+
+            default: std::cout << "Opção invalida.\n";
                 break;
         }
     }

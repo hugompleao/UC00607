@@ -17,7 +17,6 @@ int encontrarColaborador(const SistemaRH &sistema, const std::string &nome) {
     }
     return -1;
 }
-
 // Validar data, verificando o requisito de Fim de Semana
 bool validarDataControl(int dia, int mes, int ano, bool ignorarFimDeSemana) {
     
@@ -40,13 +39,31 @@ bool validarDataControl(int dia, int mes, int ano, bool ignorarFimDeSemana) {
 
 //Funcionalidades
 //Adicionar Colaborador
-void adicionarColaborador(SistemaRH &sistema, const std::string &nome) {
+void adicionarColaborador(SistemaRH &sistema) {
+    
+    //gera id
+    int novo_id = sistema.empty() ? 1 : sistema.back().id + 1;
+
+    //nome
+    std::string nome;
+    std::cout << "Nome do colaborador: ";
+    std::cin.ignore();
+    std::getline(std::cin, nome);
+
     // Evita duplicados
     if (encontrarColaborador(sistema, nome) != -1) { 
         std::cout << VERMELHO << "ERRO" << RESET << ": Colaborador '" << nome << "' ja existe.\n\n";
         return;
     }
-    sistema.emplace_back(nome);
+
+    //depart.
+    std::string departamento;
+    std::cout << "Departamento do colaborador: ";
+    std::cin.ignore(); //std::numeric_limits<std::streamsize>::max(), '\n'
+    std::getline(std::cin, departamento);
+
+    sistema.emplace_back(novo_id, nome, departamento);
+
     std::cout << VERDE << "Colaborador adicionado com sucesso!\n\n" << RESET;
 }
 
@@ -126,7 +143,9 @@ void guardarDados(const SistemaRH &sistema) {
         ofs << "\n";
     }
     ofs.close();
+
     std::cout << VERDE << "Dados guardados com sucesso em '" << FICHEIRO_DADOS << "'.\n" << RESET;
+    std::cout << AMARELO << "Saiu do programa\n\n" << RESET;
 }
 
 //Carregar dados - lê o ficheiro de armazenamento
@@ -151,7 +170,7 @@ void carregarDados(SistemaRH &sistema) {
         if (segmentos.size() < 3) continue;
 
         std::string nome = desencriptar(segmentos[0], CHAVE_CIFRA); // Desencriptar nome
-        sistema.emplace_back(nome);
+        sistema.emplace_back(0, nome, "Não Atribuido");
         Colaborador &colab = sistema.back();
 
         //função recebe a string de dados e referência ao MapaMarcacoes (mapa de ferias ou faltas)
@@ -229,3 +248,112 @@ void mostrarCalendario(const Colaborador &colaborador, int mes, int ano) {
     
     std::cout << AMARELO << "\nLegenda: F=Ferias, X=Faltas, #=Fim-de-Semana\n\n" << RESET;
 }
+
+//Relatorio Mensal
+void relatorioMensal(const SistemaRH &sistema, int mes, int ano){
+    std::cout << "Introduza o mes: ";
+    std::cin >> mes;
+
+    if (mes < 1 || mes > 12) {
+        std::cout << "ERRO: Dado invalido, tente novamente.\n";
+        return;
+    }
+
+    std::cout << "Introduza o ano: ";
+    std::cin >> ano;
+
+    std::cout << "\n--- Relatorio Mensal (" << nomeMes(mes) << " de " << ano << ") ---\n\n";
+
+    for (const auto &colab : sistema){
+        size_t total_ferias = colab.ferias[mes - 1].size();
+        size_t total_faltas = colab.faltas[mes - 1].size();
+
+        std::cout << colab.nome << " (ID: " << colab.id << ") [" << colab.departamento << "]: \n";
+        std::cout << "Ferias(F) = " << total_ferias << "dias \n";
+        std::cout << "Faltas(X) = " << total_faltas << "dias \n\n";
+    }
+}
+
+
+void procurarColaboradorNome(const SistemaRH &sistema){
+
+    if (sistema.empty()) {
+        std::cout << "Nenhum colaborador registado.\n";
+        return;
+    }
+
+    std::string nome;
+    std::cout << "Introduza o nome que pretende procurar: ";
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+    std::getline(std::cin, nome);
+
+    int ind = encontrarColaborador(sistema, nome);
+
+    if (ind != -1){
+        // Colaborador encontrado
+        const Colaborador &colab_encontrado = sistema[ind];
+        
+        std::cout << "ID: " << colab_encontrado.id << "\n";
+        std::cout << "Nome: " << colab_encontrado.nome << "\n";
+        std::cout << "Departamento: " << colab_encontrado.departamento;
+
+        // Mostra calendário (Usei uma data de referencia)
+        const int mes_atual = 11;
+        const int ano_atual = 2025;
+        
+        mostrarCalendario(colab_encontrado, mes_atual, ano_atual);
+    
+    }else {
+        std::cout << "Colaborador " << nome << "' nao encontrado no sistema.\n";
+    }
+}
+int encontrarColaboradorID(const SistemaRH &sistema, int id) {
+    for (size_t i = 0; i < sistema.size(); ++i) 
+    {
+        if (sistema[i].id == id) 
+        { 
+            return i; 
+        }
+    }
+    return -1;
+}
+void procurarColaboradorID(const SistemaRH &sistema){
+
+    if (sistema.empty()) {
+        std::cout << "Nenhum colaborador registado.\n";
+        return;
+    }
+
+    int id;
+    std::cout << "Introduza o ID que pretende procurar: ";
+
+    if(!(std::cin >> id)){
+        std::cout << "ERRO: ID invalido, introduza apenas numeros.\n";
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        return;
+    }
+
+    //std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+
+    int ind = encontrarColaboradorID(sistema, id);
+
+    if (ind != -1){
+        // Colaborador encontrado
+        const Colaborador &colab_encontrado = sistema[ind];
+        
+        std::cout << "ID: " << colab_encontrado.id << "\n";
+        std::cout << "Nome: " << colab_encontrado.nome << "\n";
+        std::cout << "Departamento: " << colab_encontrado.departamento << "\n";
+
+        // Mostra calendário (Usei uma data de referencia)
+        const int mes_atual = 11;
+        const int ano_atual = 2025;
+        
+        mostrarCalendario(colab_encontrado, mes_atual, ano_atual);
+    
+    }else {
+        std::cout << "Colaborador " << id << " nao encontrado no sistema.\n";
+    }
+}
+
