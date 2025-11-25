@@ -1,0 +1,15 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "C/C++ Runner: Debug Session",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "args": [],
+      "stopAtEntry": false,
+      "console": "externalTerminal",
+      "cwd": "c:/Users/hugom/OneDrive - ATEC - Academia de Formação/Ambiente de Trabalho/ATEC/607 João Vilares/Exercício de avaliação/UC00607",
+      "program": "c:/Users/hugom/OneDrive - ATEC - Academia de Formação/Ambiente de Trabalho/ATEC/607 João Vilares/Exercício de avaliação/UC00607/build/Debug/outDebug"
+    }
+  ]
+}

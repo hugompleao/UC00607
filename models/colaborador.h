@@ -14,15 +14,15 @@ using MarcacoesMes = std::vector<int>;
 //Vetor com 12 elementos (um para cada mes)
 using MapaMarcacoes = std::vector<MarcacoesMes>; 
 
-//Struct Formacao
-struct Formacao{
+//Struct Curso
+struct Curso{
     std::string nome_curso;
     std::string data_conclusao;
 };
 
 //Struct Nota
 struct Nota{
-    int nota;
+    std::string texto;
     std::string data;
 };
 
@@ -34,7 +34,7 @@ struct Colaborador {
     MapaMarcacoes ferias; 
     MapaMarcacoes faltas; 
 
-    std::vector<Formacao> formacoes;
+    std::vector<Curso> cursos;
     std::vector<Nota> notas;
 
     //Construtor
@@ -50,16 +50,22 @@ const int CHAVE_CIFRA = 3;
 const std::string FICHEIRO_DADOS = "ficheiroData.txt"; 
 
 //Funcionalidades
+void listarColaboradores(const SistemaRH &sistema);
 void adicionarColaborador(SistemaRH &sistema); 
-void marcarDesmarcar(SistemaRH &sistema, const std::string &nome, int dia, int mes, int ano, int acao, bool isFerias); 
+void marcarDesmarcarFerias(SistemaRH &sistema, int dia, int mes, int ano); 
 void guardarDados(const SistemaRH &sistema); 
 void carregarDados(SistemaRH &sistema); 
 int encontrarColaborador(const SistemaRH &sistema, const std::string &nome);
 void mostrarCalendario(const Colaborador &colaborador, int mes, int ano); 
+//void mostrarCalendario(const SistemaRH &sistema, int mes, int ano);
 
 void relatorioMensal(const SistemaRH &sistema, int mes, int ano);
 void procurarColaboradorNome(const SistemaRH &sistema);
 int encontrarColaboradorID(const SistemaRH &sistema, int id);
 void procurarColaboradorID(const SistemaRH &sistema);
-
+void gerirCursos(SistemaRH &sistema);
+void gerirNotas(SistemaRH &sistema);
+void geradorEstatisticasDepartamento(const SistemaRH &sistema);
+void mostrarDashboardResumido(const SistemaRH &sistema);
+void exportarRelatorio(const SistemaRH &sistema);
 #endif 
